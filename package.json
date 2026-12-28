@@ -1,0 +1,41 @@
+{
+  "name": "iobroker.tas-edp",
+  "version": "0.1.0",
+  "description": "ioBroker reports to a TAS-Link IV via EDP like a Vanderbilt SPC panel",
+  "author": "andreaslampl",
+  "license": "MIT",
+  "keywords": [
+    "ioBroker",
+    "TAS",
+    "TAS-Link",
+    "EDP",
+    "SPC",
+    "alarm"
+  ],
+  "main": "main.js",
+  "files": [
+    "admin/",
+    "lib/",
+    "main.js",
+    "io-package.json",
+    "LICENSE",
+    "README.md"
+  ],
+  "engines": {
+    "node": ">=18"
+  },
+  "dependencies": {
+    "@iobroker/adapter-core": "^3.2.3"
+  },
+  "scripts": {
+    "test": "node --test test/*.test.js"
+  },
+  "homepage": "https://github.com/andreaslampl/ioBroker.tas-edp",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/andreaslampl/ioBroker.tas-edp.git"
+  },
+  "bugs": {
+    "url": "https://github.com/andreaslampl/ioBroker.tas-edp/issues"
+  }
+}

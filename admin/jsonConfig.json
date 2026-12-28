@@ -1,0 +1,113 @@
+{
+  "type": "tabs",
+  "items": {
+    "tabConn": {
+      "type": "panel",
+      "label": "Verbindung",
+      "items": {
+        "hdrTas": { "type": "header", "text": "TAS-Link (EDP-Empfänger)", "size": 3 },
+        "host": {
+          "type": "text",
+          "label": "IP-Adresse der TAS-Link",
+          "help": "Netzwerkanschluss, an dem die IP-GMA-Schnittstelle (GMA SPC) läuft",
+          "xs": 12, "sm": 6, "md": 4
+        },
+        "port": {
+          "type": "port",
+          "label": "TCP-Port",
+          "help": "Der Port, der in SysConf bei IP-GMA (GMA SPC) eingetragen ist",
+          "min": 1, "max": 65535, "default": 50000,
+          "xs": 12, "sm": 6, "md": 4
+        },
+        "panelId": {
+          "type": "number",
+          "label": "Zentralen-ID (ioBroker als SPC)",
+          "help": "Bei einer echten SPC: 'Zentralen-ID' im EDP-Menü",
+          "min": 1, "default": 1000, "newLine": true,
+          "xs": 12, "sm": 6, "md": 4
+        },
+        "receiverId": {
+          "type": "number",
+          "label": "Empfänger-ID (TAS-Link)",
+          "help": "Bei einer echten SPC: 'Empfänger-ID' des EDP-Empfängers",
+          "min": 1, "default": 1001,
+          "xs": 12, "sm": 6, "md": 4
+        },
+        "useEncryption": {
+          "type": "checkbox",
+          "label": "EDP-Verschlüsselung",
+          "newLine": true,
+          "xs": 12
+        },
+        "key": {
+          "type": "password",
+          "label": "Schlüssel (32 Hex-Zeichen)",
+          "hidden": "!data.useEncryption",
+          "validator": "!data.useEncryption || /^[0-9a-fA-F]{32}$/.test(data.key)",
+          "validatorErrorText": "32 Hex-Zeichen",
+          "validatorNoSaveOnError": true,
+          "xs": 12, "sm": 12, "md": 8
+        },
+        "pollInterval": {
+          "type": "number",
+          "label": "Abfrage alle (Sekunden)",
+          "help": "So oft meldet sich ioBroker bei der TAS-Link (wie eine SPC: 10 s)",
+          "min": 2, "max": 300, "default": 10, "newLine": true,
+          "xs": 12, "sm": 6, "md": 4
+        },
+        "hdrPanel": { "type": "header", "text": "Angaben, mit denen sich ioBroker als SPC meldet", "size": 3, "newLine": true },
+        "panelType": { "type": "text", "label": "Typ", "default": "SPC4000", "xs": 12, "sm": 3 },
+        "variant": { "type": "text", "label": "Variante", "default": "4300", "xs": 12, "sm": 3 },
+        "firmware": {
+          "type": "text",
+          "label": "Firmware",
+          "help": "Die TAS-Link erwartet 3.7 bis 3.19",
+          "default": "3.15.0",
+          "xs": 12, "sm": 3
+        },
+        "serial": { "type": "text", "label": "Seriennummer", "default": "", "xs": 12, "sm": 3 }
+      }
+    },
+    "tabMsg": {
+      "type": "panel",
+      "label": "Meldungen",
+      "items": {
+        "info": {
+          "type": "staticText",
+          "text": "Jede Meldung ist ein SIA-Ereignis (Code + Zone) - in der TAS-Link einem Eingang zuordnen. Übliche Codes: BA/BR Einbruch, PA/PR Überfall, FA/FR Feuer, TA/TR Sabotage, UA/UR unbekannter Alarm, YT/YR Störung.",
+          "xs": 12
+        },
+        "pulseSec": {
+          "type": "number",
+          "label": "Rückstellung nach Auslösen (Sekunden)",
+          "help": "Beim Knopf 'Auslösen' wird danach der Rückstell-Code gesendet",
+          "min": 1, "max": 3600, "default": 5,
+          "xs": 12, "sm": 6, "md": 4
+        },
+        "messages": {
+          "type": "table",
+          "newLine": true,
+          "xs": 12,
+          "items": [
+            { "type": "text", "attr": "name", "title": "Name", "width": "22%", "default": "" },
+            { "type": "number", "attr": "area", "title": "Bereich", "width": "8%", "min": 1, "max": 255, "default": 1 },
+            { "type": "number", "attr": "zone", "title": "Zone", "width": "8%", "min": 0, "max": 9999, "default": 1 },
+            { "type": "text", "attr": "code", "title": "SIA-Code", "width": "10%", "default": "BA" },
+            { "type": "text", "attr": "restore", "title": "Rückstellung", "width": "10%", "default": "BR" },
+            { "type": "text", "attr": "text", "title": "Text (Meldertext)", "width": "42%", "default": "" }
+          ]
+        },
+        "areas": {
+          "type": "table",
+          "label": "Bereichsnamen (optional)",
+          "newLine": true,
+          "xs": 12, "md": 6,
+          "items": [
+            { "type": "number", "attr": "id", "title": "Bereich", "width": "25%", "min": 1, "max": 255, "default": 1 },
+            { "type": "text", "attr": "name", "title": "Name", "width": "75%", "default": "" }
+          ]
+        }
+      }
+    }
+  }
+}

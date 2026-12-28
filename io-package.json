@@ -1,0 +1,159 @@
+{
+  "common": {
+    "name": "tas-edp",
+    "version": "0.1.0",
+    "news": {
+      "0.1.0": {
+        "en": "First version: ioBroker sends SIA events to a TAS-Link IV like a Vanderbilt SPC (EDP), not yet tested with a real TAS-Link",
+        "de": "Erste Version: ioBroker meldet wie eine Vanderbilt SPC (EDP) an eine TAS-Link IV, noch nicht mit einer echten TAS-Link getestet"
+      }
+    },
+    "titleLang": {
+      "en": "TAS-Link (EDP, as SPC)",
+      "de": "TAS-Link (EDP, als SPC)"
+    },
+    "desc": {
+      "en": "Sends messages from ioBroker to a TAS-Link IV transmitter over EDP, posing as a Vanderbilt SPC",
+      "de": "Schickt Meldungen aus ioBroker über EDP an ein TAS-Link IV Übertragungsgerät (ioBroker meldet sich wie eine Vanderbilt SPC)"
+    },
+    "authors": [
+      "andreaslampl"
+    ],
+    "license": "MIT",
+    "platform": "Javascript/Node.js",
+    "mode": "daemon",
+    "icon": "tas-edp.png",
+    "enabled": true,
+    "type": "alarm",
+    "compact": true,
+    "connectionType": "local",
+    "dataSource": "push",
+    "adminUI": {
+      "config": "json"
+    },
+    "tier": 3,
+    "dependencies": [
+      {
+        "js-controller": ">=5.0.19"
+      }
+    ],
+    "globalDependencies": [
+      {
+        "admin": ">=6.0.0"
+      }
+    ],
+    "readme": "https://github.com/andreaslampl/ioBroker.tas-edp/blob/main/README.md",
+    "extIcon": "https://raw.githubusercontent.com/andreaslampl/ioBroker.tas-edp/main/admin/tas-edp.png"
+  },
+  "native": {
+    "host": "",
+    "port": 50000,
+    "panelId": 1000,
+    "receiverId": 1001,
+    "useEncryption": false,
+    "key": "",
+    "pollInterval": 10,
+    "panelType": "SPC4000",
+    "variant": "4300",
+    "firmware": "3.15.0",
+    "serial": "",
+    "pulseSec": 5,
+    "areas": [],
+    "messages": [
+      {
+        "name": "SMS Test",
+        "area": 1,
+        "zone": 1,
+        "code": "BA",
+        "restore": "BR",
+        "text": "Test aus ioBroker"
+      }
+    ]
+  },
+  "encryptedNative": [
+    "key"
+  ],
+  "protectedNative": [
+    "key"
+  ],
+  "objects": [],
+  "instanceObjects": [
+    {
+      "_id": "info",
+      "type": "channel",
+      "common": {
+        "name": "Information"
+      },
+      "native": {}
+    },
+    {
+      "_id": "info.connection",
+      "type": "state",
+      "common": {
+        "name": "Mit der TAS-Link verbunden",
+        "type": "boolean",
+        "role": "indicator.connected",
+        "read": true,
+        "write": false,
+        "def": false
+      },
+      "native": {}
+    },
+    {
+      "_id": "info.lastSent",
+      "type": "state",
+      "common": {
+        "name": "Zuletzt bestätigte Meldung",
+        "type": "string",
+        "role": "text",
+        "read": true,
+        "write": false
+      },
+      "native": {}
+    },
+    {
+      "_id": "info.lastError",
+      "type": "state",
+      "common": {
+        "name": "Letzter Fehler",
+        "type": "string",
+        "role": "text",
+        "read": true,
+        "write": false
+      },
+      "native": {}
+    },
+    {
+      "_id": "info.lastRequest",
+      "type": "state",
+      "common": {
+        "name": "Letzte Anfrage der TAS-Link",
+        "type": "string",
+        "role": "text",
+        "read": true,
+        "write": false
+      },
+      "native": {}
+    },
+    {
+      "_id": "messages",
+      "type": "folder",
+      "common": {
+        "name": "Meldungen"
+      },
+      "native": {}
+    },
+    {
+      "_id": "send",
+      "type": "state",
+      "common": {
+        "name": "Direkt senden: {\"code\":\"BA\",\"zone\":5,\"text\":\"…\"} oder \"BA 5 Text\"",
+        "type": "string",
+        "role": "text",
+        "read": true,
+        "write": true
+      },
+      "native": {}
+    }
+  ]
+}
